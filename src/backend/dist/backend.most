@@ -1,0 +1,854 @@
+// Version: 3.0.0
+type ActorType__886442056 = {#Admin; #Student};
+type AuditAction__595905663 =
+  {
+    #AdminChange;
+    #BookApproval;
+    #BookCollected;
+    #BookIssue;
+    #BookRejection;
+    #BookRequest;
+    #BookReserved;
+    #BookReturn;
+    #ChallanGenerated;
+    #CollectionDateAssigned;
+    #CollectionOrderGenerated;
+    #NotificationSent;
+    #ProfileUpdate;
+    #RequestFinalized;
+    #RequestOpened;
+    #ReservationCreation;
+    #StudentRegistration
+  };
+type AuditBookDecision__943650980 =
+  {
+    author : Text;
+    bookName : Text;
+    bookNumber : Text;
+    reason : ?Text;
+    status : BookDecisionStatus__127719201
+  };
+type AuditEntry__60967837 =
+  {
+    action : AuditAction__595905663;
+    actorId : Text;
+    actorName : ?Text;
+    actorType : ActorType__886442056;
+    adminName : ?Text;
+    bookDecisions : [AuditBookDecision__943650980];
+    details : ?Text;
+    id : Text;
+    ipAddress : ?Text;
+    requestNumber : ?Text;
+    resourceId : Text;
+    resourceType : ?Text;
+    studentName : ?Text;
+    timestamp : Timestamp__301639476;
+    userAgent : ?Text
+  };
+type BookAvailabilityDate__965987128 =
+  {
+    bookId : BookId__1018210009;
+    bookTitle : Text;
+    expectedDate : Timestamp__301639476
+  };
+type BookDecisionStatus__127719201 =
+  {
+    #Approved;
+    #Arrived;
+    #Issued;
+    #Ordered;
+    #Pending;
+    #Purchased;
+    #ReadyForCollection;
+    #Rejected;
+    #Reserved;
+    #Returned;
+    #SpecialOrder
+  };
+type BookDecision__770744174 =
+  {
+    author : Text;
+    bookId : BookId__1018210009;
+    bookName : Text;
+    bookNumber : Text;
+    currentHolder : ?Text;
+    currentHolderStudentId : ?Text;
+    decision : BookDecisionStatus__127719201;
+    edition : Text;
+    expectedReturnDate : ?Timestamp__301639476;
+    inventoryId : Text;
+    procurementCreated : Bool;
+    procurementId : ?ProcurementId__184912523;
+    publisher : Text;
+    queuePosition : ?Nat;
+    reason : ?Text;
+    subject : Text
+  };
+type BookId__1018210009 = Text;
+type BookRequest__85047348 =
+  {
+    adminId : ?Text;
+    adminName : ?Text;
+    bookApprovals : [(BookId__1018210009, Text)];
+    bookDecisions : [BookDecision__770744174];
+    challanData : Text;
+    challanId : ?ChallanId__197245372;
+    collectionDate : Text;
+    collectionLocation : Text;
+    collectionOrderId : ?Text;
+    collectionTime : Text;
+    createdAt : Timestamp__301639476;
+    issueDate : ?Timestamp__301639476;
+    requestId : RequestId__173743850;
+    requestNotes : ?Text;
+    requestNumber : Text;
+    requestedBooks : [RequestedBookPublic__1048084223];
+    returnDate : ?Timestamp__301639476;
+    returned : Bool;
+    selectedBookIds : [BookId__1018210009];
+    specialRequests : [SpecialRequest__236073790];
+    status : Text;
+    studentAadhaar : Text;
+    studentCourse : Text;
+    studentEmail : Text;
+    studentId : Text;
+    studentName : Text;
+    studentPhone : Text;
+    studentYear : Text;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type Book__137037123 =
+  {
+    author : Text;
+    availableCount : Nat;
+    availableQuantity : Nat;
+    bookId : BookId__1018210009;
+    category : Text;
+    createdAt : Timestamp__301639476;
+    currentHolders : [UserId__158757552];
+    edition : Text;
+    isAvailable : Bool;
+    isDeleted : Bool;
+    publisher : Text;
+    quantity : Nat;
+    title : Text;
+    totalQuantity : Nat;
+    waitingQueue : [UserId__158757552]
+  };
+type ChallanBookEntry__911394679 =
+  {
+    author : Text;
+    bookId : BookId__1018210009;
+    bookNumber : Text;
+    currentHolder : ?Text;
+    currentHolderStudentId : ?Text;
+    edition : Text;
+    expectedAvailabilityDate : ?Timestamp__301639476;
+    expectedReturnDate : ?Timestamp__301639476;
+    publisher : Text;
+    queuePosition : ?Nat;
+    reason : ?Text;
+    status : BookDecisionStatus__127719201;
+    subject : Text;
+    title : Text
+  };
+type ChallanId__197245372 = Text;
+type Challan__566875301 =
+  {
+    adminName : Text;
+    approvedBooks : [ChallanBookEntry__911394679];
+    arrivedBooks : [ChallanBookEntry__911394679];
+    availabilityDates : [BookAvailabilityDate__965987128];
+    bookDecisions : [BookDecision__770744174];
+    challanId : ChallanId__197245372;
+    challanNumber : Text;
+    collectionDate : Text;
+    collectionOrderNumber : Text;
+    collectionTime : Text;
+    createdAt : Timestamp__301639476;
+    expectedDates : [BookAvailabilityDate__965987128];
+    generatedAt : Timestamp__301639476;
+    issuedBookIds : [BookId__1018210009];
+    issuedBooks : [ChallanBookEntry__911394679];
+    manualBooks : [ChallanBookEntry__911394679];
+    orderedBooks : [ChallanBookEntry__911394679];
+    pdfUrl : ?Text;
+    procurementRequests : [ProcurementRequest__153805295];
+    qrCodeData : ?Text;
+    qrCodeUrl : Text;
+    readyForCollectionBooks : [ChallanBookEntry__911394679];
+    rejectedBooks : [ChallanBookEntry__911394679];
+    requestNumber : RequestId__173743850;
+    reservations : [Reservation__791493290];
+    reservedBooks : [ChallanBookEntry__911394679];
+    returnedBooks : [ChallanBookEntry__911394679];
+    signatureAdmin : ?Text;
+    signatureStudent : ?Text;
+    specialRequests : [SpecialRequest__236073790];
+    status : Text;
+    studentCourse : Text;
+    studentEmail : Text;
+    studentId : UserId__158757552;
+    studentName : Text;
+    studentPhone : Text;
+    studentYear : Text;
+    totalAmount : Nat;
+    trackedBookIds : [BookId__1018210009];
+    trackingEvents : [Text]
+  };
+type CollectionOrderId__857463426 = Text;
+type CollectionOrder__525103888 =
+  {
+    adminName : Text;
+    approvedBooks : [BookDecision__770744174];
+    arrivedBooks : [BookDecision__770744174];
+    bookDecisions : [BookDecision__770744174];
+    challanId : ?ChallanId__197245372;
+    collectionDate : Text;
+    collectionLocation : Text;
+    collectionTime : Text;
+    generatedAt : Timestamp__301639476;
+    issuedBooks : [BookDecision__770744174];
+    orderId : Text;
+    orderNumber : Text;
+    orderedBooks : [BookDecision__770744174];
+    readyForCollectionBooks : [BookDecision__770744174];
+    rejectedBooks : [BookDecision__770744174];
+    requestId : RequestId__173743850;
+    reservedBooks : [BookDecision__770744174];
+    returnedBooks : [BookDecision__770744174];
+    specialRequests : [SpecialRequest__236073790];
+    status : {#Cancelled; #Collected; #Completed; #Pending};
+    studentCourse : Text;
+    studentEmail : Text;
+    studentId : UserId__158757552;
+    studentName : Text;
+    studentPhone : Text;
+    studentYear : Text
+  };
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type DeliveryStatus__822532695 = {#Demo; #Failed; #Pending; #Sent};
+type EmailNotificationLog__189544138 =
+  {
+    deliveryStatus : Text;
+    id : Text;
+    lastError : ?Text;
+    request : EmailNotificationRequest__469159327;
+    result : EmailSendResult__699758329;
+    retryCount : Nat
+  };
+type EmailNotificationRequest__469159327 =
+  {
+    attachmentUrl : ?Text;
+    body : Text;
+    challanId : ?ChallanId__197245372;
+    eventType : NotificationEventType__267347867;
+    studentId : ?UserId__158757552;
+    subject : Text;
+    toEmail : Text
+  };
+type EmailSendResult__699758329 =
+  {
+    error : ?Text;
+    messageId : ?Text;
+    sentAt : Timestamp__301639476;
+    success : Bool
+  };
+type ExternalBlob__671167343 = Blob;
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type IssuedBookStatus__922457882 = {#Issued; #Overdue; #Returned};
+type IssuedBook__43369340 =
+  {
+    actualReturnDate : ?Timestamp__301639476;
+    bookId : BookId__1018210009;
+    expectedReturnDate : Timestamp__301639476;
+    issueDate : Timestamp__301639476;
+    status : IssuedBookStatus__922457882;
+    studentId : UserId__158757552
+  };
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type MembershipStatus__959362939 = {#NOT_PAID; #PAID};
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type NotificationBookOutcome__61137074 =
+  {
+    author : Text;
+    bookName : Text;
+    bookNumber : Text;
+    currentHolder : ?Text;
+    edition : Text;
+    expectedAvailabilityDate : ?Timestamp__301639476;
+    expectedReturnDate : ?Timestamp__301639476;
+    reason : ?Text;
+    status : BookDecisionStatus__127719201
+  };
+type NotificationChannel__918072483 = {#Email; #SMS; #Website; #WhatsApp};
+type NotificationDeliveryStatus__245570002 =
+  {
+    channel : NotificationChannel__918072483;
+    error : ?Text;
+    sentAt : ?Timestamp__301639476;
+    status : DeliveryStatus__822532695
+  };
+type NotificationEventType__267347867 = Text;
+type NotificationId__64227706 = Text;
+type NotificationKind__391807751 =
+  {
+    #BookApproved;
+    #BookAvailable;
+    #BookReadyForCollection;
+    #BookRejected;
+    #BookReserved;
+    #BookTransferred;
+    #ChallanGenerated;
+    #CourseCompletion;
+    #DueDateReminder;
+    #General;
+    #PaymentSuccess;
+    #ProcurementNeeded;
+    #QueueUpdate;
+    #RegistrationSuccess;
+    #ReservationFulfilled;
+    #ReturnAlert;
+    #ReturnReminder;
+    #YearPromotion
+  };
+type Notification__766161334 =
+  {
+    actionUrl : ?Text;
+    bookOutcomes : [NotificationBookOutcome__61137074];
+    challanUrl : ?Text;
+    collectionDate : ?Text;
+    collectionLocation : ?Text;
+    collectionTime : ?Text;
+    deliveryStatus : [NotificationDeliveryStatus__245570002];
+    emailSent : Bool;
+    eventType : ?Text;
+    id : NotificationId__64227706;
+    isRead : Bool;
+    kind : NotificationKind__391807751;
+    message : Text;
+    readAt : ?Timestamp__301639476;
+    timestamp : Timestamp__301639476;
+    title : Text;
+    userId : Text
+  };
+type OldAuditBookDecision__94218658 =
+  {
+    author : Text;
+    bookName : Text;
+    bookNumber : Text;
+    reason : ?Text;
+    status : OldBookDecisionStatus__380164094
+  };
+type OldAuditEntry__810594348 =
+  {
+    action : AuditAction__595905663;
+    actorId : Text;
+    actorName : ?Text;
+    actorType : ActorType__886442056;
+    adminName : ?Text;
+    bookDecisions : [OldAuditBookDecision__94218658];
+    details : ?Text;
+    id : Text;
+    ipAddress : ?Text;
+    requestNumber : ?Text;
+    resourceId : Text;
+    resourceType : ?Text;
+    studentName : ?Text;
+    timestamp : Timestamp__301639476;
+    userAgent : ?Text
+  };
+type OldBookDecisionStatus__380164094 =
+  {
+    #Approved;
+    #Arrived;
+    #Issued;
+    #Ordered;
+    #Pending;
+    #ReadyForCollection;
+    #Rejected;
+    #Reserved;
+    #Returned;
+    #SpecialOrder
+  };
+type OldBookDecision__352034218 =
+  {
+    author : Text;
+    bookId : BookId__1018210009;
+    bookName : Text;
+    bookNumber : Text;
+    currentHolder : ?Text;
+    currentHolderStudentId : ?Text;
+    decision : OldBookDecisionStatus__380164094;
+    edition : Text;
+    expectedReturnDate : ?Timestamp__301639476;
+    inventoryId : Text;
+    procurementCreated : Bool;
+    procurementId : ?ProcurementId__184912523;
+    publisher : Text;
+    queuePosition : ?Nat;
+    reason : ?Text;
+    subject : Text
+  };
+type OldBookRequest__945308786 =
+  {
+    adminId : ?Text;
+    adminName : ?Text;
+    bookApprovals : [(BookId__1018210009, Text)];
+    bookDecisions : [OldBookDecision__352034218];
+    challanData : Text;
+    challanId : ?ChallanId__197245372;
+    collectionDate : Text;
+    collectionLocation : Text;
+    collectionOrderId : ?Text;
+    collectionTime : Text;
+    createdAt : Timestamp__301639476;
+    issueDate : ?Timestamp__301639476;
+    requestId : RequestId__173743850;
+    requestNotes : ?Text;
+    requestNumber : Text;
+    requestedBooks : [RequestedBookPublic__1048084223];
+    returnDate : ?Timestamp__301639476;
+    returned : Bool;
+    selectedBookIds : [BookId__1018210009];
+    specialRequests : [OldSpecialRequest__119529486];
+    status : Text;
+    studentAadhaar : Text;
+    studentCourse : Text;
+    studentEmail : Text;
+    studentId : Text;
+    studentName : Text;
+    studentPhone : Text;
+    studentYear : Text;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type OldChallanBookEntry__377389078 =
+  {
+    author : Text;
+    bookId : BookId__1018210009;
+    bookNumber : Text;
+    currentHolder : ?Text;
+    currentHolderStudentId : ?Text;
+    edition : Text;
+    expectedAvailabilityDate : ?Timestamp__301639476;
+    expectedReturnDate : ?Timestamp__301639476;
+    publisher : Text;
+    queuePosition : ?Nat;
+    reason : ?Text;
+    status : OldBookDecisionStatus__380164094;
+    subject : Text;
+    title : Text
+  };
+type OldChallan__438099689 =
+  {
+    adminName : Text;
+    approvedBooks : [OldChallanBookEntry__377389078];
+    arrivedBooks : [OldChallanBookEntry__377389078];
+    availabilityDates : [BookAvailabilityDate__965987128];
+    bookDecisions : [OldBookDecision__352034218];
+    challanId : ChallanId__197245372;
+    challanNumber : Text;
+    collectionDate : Text;
+    collectionOrderNumber : Text;
+    collectionTime : Text;
+    createdAt : Timestamp__301639476;
+    expectedDates : [BookAvailabilityDate__965987128];
+    generatedAt : Timestamp__301639476;
+    issuedBookIds : [BookId__1018210009];
+    issuedBooks : [OldChallanBookEntry__377389078];
+    manualBooks : [OldChallanBookEntry__377389078];
+    orderedBooks : [OldChallanBookEntry__377389078];
+    pdfUrl : ?Text;
+    procurementRequests : [ProcurementRequest__153805295];
+    qrCodeData : ?Text;
+    qrCodeUrl : Text;
+    readyForCollectionBooks : [OldChallanBookEntry__377389078];
+    rejectedBooks : [OldChallanBookEntry__377389078];
+    requestNumber : RequestId__173743850;
+    reservations : [Reservation__791493290];
+    reservedBooks : [OldChallanBookEntry__377389078];
+    returnedBooks : [OldChallanBookEntry__377389078];
+    signatureAdmin : ?Text;
+    signatureStudent : ?Text;
+    specialRequests : [OldSpecialRequest__119529486];
+    status : Text;
+    studentCourse : Text;
+    studentEmail : Text;
+    studentId : UserId__158757552;
+    studentName : Text;
+    studentPhone : Text;
+    studentYear : Text;
+    totalAmount : Nat;
+    trackedBookIds : [BookId__1018210009];
+    trackingEvents : [Text]
+  };
+type OldCollectionOrder__1072535106 =
+  {
+    adminName : Text;
+    approvedBooks : [OldBookDecision__352034218];
+    arrivedBooks : [OldBookDecision__352034218];
+    bookDecisions : [OldBookDecision__352034218];
+    challanId : ?ChallanId__197245372;
+    collectionDate : Text;
+    collectionLocation : Text;
+    collectionTime : Text;
+    generatedAt : Timestamp__301639476;
+    issuedBooks : [OldBookDecision__352034218];
+    orderId : Text;
+    orderNumber : Text;
+    orderedBooks : [OldBookDecision__352034218];
+    readyForCollectionBooks : [OldBookDecision__352034218];
+    rejectedBooks : [OldBookDecision__352034218];
+    requestId : RequestId__173743850;
+    reservedBooks : [OldBookDecision__352034218];
+    returnedBooks : [OldBookDecision__352034218];
+    specialRequests : [OldSpecialRequest__119529486];
+    status : {#Cancelled; #Collected; #Completed; #Pending};
+    studentCourse : Text;
+    studentEmail : Text;
+    studentId : UserId__158757552;
+    studentName : Text;
+    studentPhone : Text;
+    studentYear : Text
+  };
+type OldNotificationBookOutcome__879677976 =
+  {
+    author : Text;
+    bookName : Text;
+    bookNumber : Text;
+    currentHolder : ?Text;
+    edition : Text;
+    expectedAvailabilityDate : ?Timestamp__301639476;
+    expectedReturnDate : ?Timestamp__301639476;
+    reason : ?Text;
+    status : OldBookDecisionStatus__380164094
+  };
+type OldNotificationDeliveryStatus__68651842 =
+  {
+    channel : NotificationChannel__918072483;
+    error : ?Text;
+    sentAt : ?Timestamp__301639476;
+    status : DeliveryStatus__822532695
+  };
+type OldNotification__868316919 =
+  {
+    actionUrl : ?Text;
+    bookOutcomes : [OldNotificationBookOutcome__879677976];
+    challanUrl : ?Text;
+    collectionDate : ?Text;
+    collectionLocation : ?Text;
+    collectionTime : ?Text;
+    deliveryStatus : [OldNotificationDeliveryStatus__68651842];
+    emailSent : Bool;
+    eventType : ?Text;
+    id : NotificationId__64227706;
+    isRead : Bool;
+    kind : NotificationKind__391807751;
+    message : Text;
+    readAt : ?Timestamp__301639476;
+    timestamp : Timestamp__301639476;
+    title : Text;
+    userId : Text
+  };
+type OldSpecialRequest__119529486 =
+  {
+    author : Text;
+    edition : Text;
+    expectedAvailabilityDate : ?Timestamp__301639476;
+    procurementId : ?ProcurementId__184912523;
+    publisher : Text;
+    reason : ?Text;
+    status : OldBookDecisionStatus__380164094;
+    title : Text
+  };
+type PaymentId__1028686908 = Text;
+type Payment__944866998 =
+  {
+    amount : Nat;
+    createdAt : Timestamp__301639476;
+    paymentId : PaymentId__1028686908;
+    status : Text;
+    stripePaymentId : Text;
+    userId : UserId__158757552
+  };
+type ProcurementId__184912523 = Text;
+type ProcurementRequest__153805295 =
+  {
+    author : ?Text;
+    bookId : ?BookId__1018210009;
+    bookTitle : Text;
+    edition : ?Text;
+    id : ProcurementId__184912523;
+    publisher : ?Text;
+    requestDate : Timestamp__301639476;
+    status : ProcurementStatus__374607577;
+    studentId : UserId__158757552;
+    urgency : ProcurementUrgency__708138858
+  };
+type ProcurementStatus__374607577 =
+  {
+    #Approved;
+    #Cancelled;
+    #Issued;
+    #Ordered;
+    #Pending;
+    #Procured;
+    #ReadyForCollection;
+    #Returned
+  };
+type ProcurementUrgency__708138858 = {#Optional; #Required};
+type RequestId__173743850 = Text;
+type RequestedBookPublic__1048084223 =
+  {
+    author : Text;
+    edition : Text;
+    imageUrl : Text;
+    publisher : Text;
+    title : Text
+  };
+type ReservationId__879094814 = Text;
+type ReservationStatus__703841619 = {#Cancelled; #Fulfilled; #Waiting};
+type Reservation__791493290 =
+  {
+    bookId : BookId__1018210009;
+    expectedAvailabilityDate : ?Timestamp__301639476;
+    id : ReservationId__879094814;
+    requestDate : Timestamp__301639476;
+    status : ReservationStatus__703841619;
+    studentId : UserId__158757552
+  };
+type SpecialRequest__236073790 =
+  {
+    author : Text;
+    edition : Text;
+    expectedAvailabilityDate : ?Timestamp__301639476;
+    procurementId : ?ProcurementId__184912523;
+    publisher : Text;
+    reason : ?Text;
+    status : BookDecisionStatus__127719201;
+    title : Text
+  };
+type StripeConfiguration__87721349 =
+  {allowedCountries : [Text]; secretKey : Text};
+type Timestamp__301639476 = Int;
+type TransferId__535900472 = Text;
+type Transfer__931064503 =
+  {
+    adminNotes : ?Text;
+    bookId : BookId__1018210009;
+    challanId : ?ChallanId__197245372;
+    fromStudentId : UserId__158757552;
+    id : TransferId__535900472;
+    toStudentId : UserId__158757552;
+    transferDate : Timestamp__301639476
+  };
+type UserId__158757552 = Text;
+type UserRole__1073662873 = {#admin; #guest; #user};
+type UserRole__887406725 = {#admin; #student};
+type User__933515552 =
+  {
+    aadhaarNumber : Text;
+    academicYear : Text;
+    auditTrail : [Text];
+    birthDate : Text;
+    college : Text;
+    course : Text;
+    courseName : Text;
+    createdAt : Timestamp__301639476;
+    currentLocation : Text;
+    educationLevel : Text;
+    educationSpecialization : Text;
+    email : Text;
+    firstName : Text;
+    frozenAadhaar : Bool;
+    frozenPhone : Bool;
+    grandFatherName : Text;
+    idMigrated : Bool;
+    issuedBooks : [IssuedBook__43369340];
+    membershipStartDate : Timestamp__301639476;
+    membershipStatus : MembershipStatus__959362939;
+    middleName : Text;
+    name : Text;
+    nativePlace : Text;
+    occupation : Text;
+    occupationOther : Text;
+    officialSurname : Text;
+    otpAttempts : Nat;
+    otpExpiry : ?Timestamp__301639476;
+    otpHash : ?Text;
+    parentContact : Text;
+    paymentId : Text;
+    paymentStatus : Text;
+    phone : Text;
+    profileImage : ExternalBlob__671167343;
+    role : UserRole__887406725;
+    sessionExpiry : ?Timestamp__301639476;
+    sessionToken : ?Text;
+    studentId : UserId__158757552;
+    surname : Text
+  };
+actor ({
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__222667396<Principal, UserRole__1073662873>
+    };
+  in adminPasswordHash : {var value : Text};
+  in adminUsername : {var value : Text};
+  in auditCounter : {var value : Nat};
+  in auditCounterValue : Nat;
+  in auditLog : Map__222667396<Text, OldAuditEntry__810594348>;
+  in bookCounter : {var value : Nat};
+  in bookCounterValue : Nat;
+  in books : Map__222667396<BookId__1018210009, Book__137037123>;
+  in challanCounter : {var value : Nat};
+  in challanCounterValue : Nat;
+  in challans : Map__222667396<ChallanId__197245372, OldChallan__438099689>;
+  in collectionOrderCounter : {var value : Nat};
+  in collectionOrderCounterValue : Nat;
+  in collectionOrders :
+    Map__222667396<CollectionOrderId__857463426,
+                    OldCollectionOrder__1072535106>;
+  in emailLogCounter : {var value : Nat};
+  in emailLogCounterValue : Nat;
+  in emailLogs : Map__222667396<Text, EmailNotificationLog__189544138>;
+  in idMigrationState : {var done : Bool};
+  in notificationCounter : {var value : Nat};
+  in notificationCounterValue : Nat;
+  in notifications :
+    Map__222667396<NotificationId__64227706, OldNotification__868316919>;
+  in paymentCounter : {var value : Nat};
+  in paymentCounterValue : Nat;
+  in payments : Map__222667396<PaymentId__1028686908, Payment__944866998>;
+  in procurementCounter : {var value : Nat};
+  in procurementCounterValue : Nat;
+  in procurements :
+    Map__222667396<ProcurementId__184912523, ProcurementRequest__153805295>;
+  in requestCounter : {var value : Nat};
+  in requestCounterValue : Nat;
+  in requests :
+    Map__222667396<RequestId__173743850, OldBookRequest__945308786>;
+  in reservationCounter : {var value : Nat};
+  in reservationCounterValue : Nat;
+  in reservations :
+    Map__222667396<ReservationId__879094814, Reservation__791493290>;
+  stable var stripeConfiguration : ?StripeConfiguration__87721349;
+  in transferCounter : {var value : Nat};
+  in transferCounterValue : Nat;
+  in transfers : Map__222667396<TransferId__535900472, Transfer__931064503>;
+  in userCounter : {var value : Nat};
+  in userCounterValue : Nat;
+  in users : Map__222667396<UserId__158757552, User__933515552>
+}, {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__222667396<Principal, UserRole__1073662873>
+    };
+  stable adminPasswordHash : {var value : Text};
+  stable adminUsername : {var value : Text};
+  stable auditCounter : {var value : Nat};
+  stable auditCounterValue : Nat;
+  stable auditLog :
+    {
+      var root : Node__1000929467<Text, AuditEntry__60967837>;
+      var size : Nat__1040412405
+    };
+  stable bookCounter : {var value : Nat};
+  stable bookCounterValue : Nat;
+  stable books :
+    {
+      var root : Node__1000929467<BookId__1018210009, Book__137037123>;
+      var size : Nat__1040412405
+    };
+  stable challanCounter : {var value : Nat};
+  stable challanCounterValue : Nat;
+  stable challans :
+    {
+      var root : Node__1000929467<ChallanId__197245372, Challan__566875301>;
+      var size : Nat__1040412405
+    };
+  stable collectionOrderCounter : {var value : Nat};
+  stable collectionOrderCounterValue : Nat;
+  stable collectionOrders :
+    {
+      var root :
+        Node__1000929467<CollectionOrderId__857463426,
+                          CollectionOrder__525103888>;
+      var size : Nat__1040412405
+    };
+  stable emailLogCounter : {var value : Nat};
+  stable emailLogCounterValue : Nat;
+  stable emailLogs :
+    {
+      var root : Node__1000929467<Text, EmailNotificationLog__189544138>;
+      var size : Nat__1040412405
+    };
+  stable idMigrationState : {var done : Bool};
+  stable notificationCounter : {var value : Nat};
+  stable notificationCounterValue : Nat;
+  stable notifications :
+    {
+      var root :
+        Node__1000929467<NotificationId__64227706, Notification__766161334>;
+      var size : Nat__1040412405
+    };
+  stable paymentCounter : {var value : Nat};
+  stable paymentCounterValue : Nat;
+  stable payments :
+    {
+      var root : Node__1000929467<PaymentId__1028686908, Payment__944866998>;
+      var size : Nat__1040412405
+    };
+  stable procurementCounter : {var value : Nat};
+  stable procurementCounterValue : Nat;
+  stable procurements :
+    {
+      var root :
+        Node__1000929467<ProcurementId__184912523,
+                          ProcurementRequest__153805295>;
+      var size : Nat__1040412405
+    };
+  stable requestCounter : {var value : Nat};
+  stable requestCounterValue : Nat;
+  stable requests :
+    {
+      var root : Node__1000929467<RequestId__173743850, BookRequest__85047348>;
+      var size : Nat__1040412405
+    };
+  stable reservationCounter : {var value : Nat};
+  stable reservationCounterValue : Nat;
+  stable reservations :
+    {
+      var root :
+        Node__1000929467<ReservationId__879094814, Reservation__791493290>;
+      var size : Nat__1040412405
+    };
+  stable var stripeConfiguration : ?StripeConfiguration__87721349;
+  stable transferCounter : {var value : Nat};
+  stable transferCounterValue : Nat;
+  stable transfers :
+    {
+      var root : Node__1000929467<TransferId__535900472, Transfer__931064503>;
+      var size : Nat__1040412405
+    };
+  stable userCounter : {var value : Nat};
+  stable userCounterValue : Nat;
+  stable users :
+    {
+      var root : Node__1000929467<UserId__158757552, User__933515552>;
+      var size : Nat__1040412405
+    }
+});

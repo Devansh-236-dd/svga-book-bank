@@ -1,0 +1,1227 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type YearPromotionChoice = 
+ variant {
+   ContinueNextYear;
+   ReturnBooks;
+ };
+type WhatsAppProvider = 
+ variant {
+   Meta;
+   Twilio;
+ };
+type WaitingListAssignment = 
+ record {
+   assigned: bool;
+   collectionOrderId: opt CollectionOrderId;
+   newRequestId: opt RequestId;
+   nextStudentId: opt UserId;
+   nextStudentName: opt text;
+ };
+type UserRole__1 = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserRole = 
+ variant {
+   admin;
+   student;
+ };
+type UserPublic = 
+ record {
+   aadhaarNumber: text;
+   academicYear: text;
+   birthDate: text;
+   college: text;
+   course: text;
+   courseName: text;
+   createdAt: Timestamp;
+   currentLocation: text;
+   educationLevel: text;
+   educationSpecialization: text;
+   email: text;
+   firstName: text;
+   frozenAadhaar: bool;
+   frozenPhone: bool;
+   grandFatherName: text;
+   issuedBooksInfo: vec IssuedBookInfo;
+   membershipStartDate: Timestamp;
+   membershipStatus: MembershipStatus;
+   middleName: text;
+   name: text;
+   nativePlace: text;
+   occupation: text;
+   occupationOther: text;
+   officialSurname: text;
+   parentContact: text;
+   paymentId: text;
+   paymentStatus: text;
+   phone: text;
+   profileImageUrl: text;
+   role: UserRole;
+   studentId: UserId;
+   surname: text;
+ };
+type UserId = text;
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type TransferId = text;
+type Transfer = 
+ record {
+   adminNotes: opt text;
+   bookId: BookId;
+   challanId: opt ChallanId;
+   fromStudentId: UserId;
+   id: TransferId;
+   toStudentId: UserId;
+   transferDate: Timestamp;
+ };
+type Timestamp = int;
+type StudentProfileUpdate = 
+ record {
+   academicYear: text;
+   birthDate: text;
+   college: text;
+   course: text;
+   courseName: text;
+   currentLocation: text;
+   educationLevel: text;
+   educationSpecialization: text;
+   email: text;
+   firstName: text;
+   grandFatherName: text;
+   middleName: text;
+   nativePlace: text;
+   occupation: text;
+   occupationOther: text;
+   officialSurname: text;
+   parentContact: text;
+   surname: text;
+ };
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type SpecialRequest = 
+ record {
+   author: text;
+   edition: text;
+   expectedAvailabilityDate: opt Timestamp;
+   procurementId: opt ProcurementId;
+   publisher: text;
+   reason: opt text;
+   status: BookDecisionStatus;
+   title: text;
+ };
+type SmsProvider = 
+ variant {
+   Fast2SMS;
+   MSG91;
+   Twilio;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type ReturnTimelineEntry = 
+ record {
+   bookTitles: vec text;
+   daysUntilReturn: int;
+   issueDate: Timestamp;
+   nextReservedStudent: opt text;
+   phone: text;
+   requestId: RequestId;
+   returnDate: opt Timestamp;
+   returned: bool;
+   studentCourse: text;
+   studentId: UserId;
+   studentName: text;
+ };
+type Result_9 = 
+ variant {
+   err: text;
+   ok: Notification;
+ };
+type Result_7 = 
+ variant {
+   err: text;
+   ok: record {
+         demo: bool;
+         otp: text;
+       };
+ };
+type Result_6 = 
+ variant {
+   err: text;
+   ok: Transfer;
+ };
+type Result_5 = 
+ variant {
+   err: text;
+   ok: Book;
+ };
+type Result_4 = 
+ variant {
+   err: text;
+   ok;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok: BookRequest;
+ };
+type Result_29 = 
+ variant {
+   err: text;
+   ok:
+    record {
+      available: bool;
+      daysUntilReturn: opt int;
+      expectedReturnDate: opt Timestamp;
+      waitingCount: nat;
+    };
+ };
+type Result_28 = 
+ variant {
+   err: text;
+   ok: Reservation;
+ };
+type Result_27 = 
+ variant {
+   err: text;
+   ok: ProcurementRequest;
+ };
+type Result_26 = 
+ variant {
+   err: text;
+   ok: CompleteApprovalResult;
+ };
+type Result_25 = 
+ variant {
+   err: text;
+   ok: vec AuditEntry;
+ };
+type Result_24 = 
+ variant {
+   err: text;
+   ok: Challan;
+ };
+type Result_23 = 
+ variant {
+   err: text;
+   ok: ChallanPdfData;
+ };
+type Result_22 = 
+ variant {
+   err: text;
+   ok: CollectionOrder;
+ };
+type Result_21 = 
+ variant {
+   err: text;
+   ok: RequestOutcome;
+ };
+type Result_20 = 
+ variant {
+   err: text;
+   ok: record {
+         demoMode: bool;
+         smsConfigured: bool;
+         whatsAppConfigured: bool;
+       };
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: UserPublic;
+ };
+type Result_19 = 
+ variant {
+   err: text;
+   ok: record {
+         demo: nat;
+         failed: nat;
+         pending: nat;
+         sent: nat;
+       };
+ };
+type Result_18 = 
+ variant {
+   err: text;
+   ok: RequestDetails;
+ };
+type Result_17 = 
+ variant {
+   err: text;
+   ok: CsvImportResult;
+ };
+type Result_16 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Result_15 = 
+ variant {
+   err: text;
+   ok: Payment;
+ };
+type Result_14 = 
+ variant {
+   err: text;
+   ok: BookDecision;
+ };
+type Result_13 = 
+ variant {
+   err: text;
+   ok: SpecialRequest;
+ };
+type Result_12 = 
+ variant {
+   err: text;
+   ok: record {
+         queuePosition: nat;
+         reservation: Reservation;
+       };
+ };
+type Result_11 = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type Result_10 = 
+ variant {
+   err: text;
+   ok: EmailSendResult;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: AuthResult;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: WaitingListAssignment;
+ };
+type ReservationStatus = 
+ variant {
+   Cancelled;
+   Fulfilled;
+   Waiting;
+ };
+type ReservationId = text;
+type Reservation = 
+ record {
+   bookId: BookId;
+   expectedAvailabilityDate: opt Timestamp;
+   id: ReservationId;
+   requestDate: Timestamp;
+   status: ReservationStatus;
+   studentId: UserId;
+ };
+type RequestedBookPublic = 
+ record {
+   author: text;
+   edition: text;
+   imageUrl: text;
+   publisher: text;
+   title: text;
+ };
+type RequestOutcome = 
+ record {
+   approvedBooks: vec BookDecision;
+   challanId: opt ChallanId;
+   collectionDate: text;
+   collectionLocation: text;
+   collectionOrderId: opt text;
+   collectionTime: text;
+   overallStatus: text;
+   rejectedBooks: vec BookDecision;
+   requestId: RequestId;
+   requestNumber: text;
+   reservedBooks: vec BookDecision;
+ };
+type RequestId = text;
+type RequestDetails = 
+ record {
+   books: vec BookDetailView;
+   request: BookRequest;
+   specialRequests: vec SpecialRequest;
+   student: UserPublic;
+ };
+type ProviderConfig = 
+ record {
+   smsApiKey: opt text;
+   smsProvider: opt SmsProvider;
+   smsSenderId: opt text;
+   whatsAppApiKey: opt text;
+   whatsAppProvider: opt WhatsAppProvider;
+   whatsAppSenderId: opt text;
+ };
+type ProcurementUrgency = 
+ variant {
+   Optional;
+   Required;
+ };
+type ProcurementStatus = 
+ variant {
+   Approved;
+   Cancelled;
+   Issued;
+   Ordered;
+   Pending;
+   Procured;
+   ReadyForCollection;
+   Returned;
+ };
+type ProcurementRequest = 
+ record {
+   author: opt text;
+   bookId: opt BookId;
+   bookTitle: text;
+   edition: opt text;
+   id: ProcurementId;
+   publisher: opt text;
+   requestDate: Timestamp;
+   status: ProcurementStatus;
+   studentId: UserId;
+   urgency: ProcurementUrgency;
+ };
+type ProcurementId = text;
+type PaymentId = text;
+type Payment = 
+ record {
+   amount: nat;
+   createdAt: Timestamp;
+   paymentId: PaymentId;
+   status: text;
+   stripePaymentId: text;
+   userId: UserId;
+ };
+type NotificationKind = 
+ variant {
+   BookApproved;
+   BookAvailable;
+   BookReadyForCollection;
+   BookRejected;
+   BookReserved;
+   BookTransferred;
+   ChallanGenerated;
+   CourseCompletion;
+   DueDateReminder;
+   General;
+   PaymentSuccess;
+   ProcurementNeeded;
+   QueueUpdate;
+   RegistrationSuccess;
+   ReservationFulfilled;
+   ReturnAlert;
+   ReturnReminder;
+   YearPromotion;
+ };
+type NotificationId = text;
+type NotificationEventType = text;
+type NotificationDeliveryStatus = 
+ record {
+   channel: NotificationChannel;
+   error: opt text;
+   sentAt: opt Timestamp;
+   status: DeliveryStatus;
+ };
+type NotificationChannel = 
+ variant {
+   Email;
+   SMS;
+   Website;
+   WhatsApp;
+ };
+type NotificationBookOutcome = 
+ record {
+   author: text;
+   bookName: text;
+   bookNumber: text;
+   currentHolder: opt text;
+   edition: text;
+   expectedAvailabilityDate: opt Timestamp;
+   expectedReturnDate: opt Timestamp;
+   reason: opt text;
+   status: BookDecisionStatus;
+ };
+type Notification = 
+ record {
+   actionUrl: opt text;
+   bookOutcomes: vec NotificationBookOutcome;
+   challanUrl: opt text;
+   collectionDate: opt text;
+   collectionLocation: opt text;
+   collectionTime: opt text;
+   deliveryStatus: vec NotificationDeliveryStatus;
+   emailSent: bool;
+   eventType: opt text;
+   id: NotificationId;
+   isRead: bool;
+   kind: NotificationKind;
+   message: text;
+   readAt: opt Timestamp;
+   timestamp: Timestamp;
+   title: text;
+   userId: text;
+ };
+type MembershipStatus = 
+ variant {
+   NOT_PAID;
+   PAID;
+ };
+type IssuedBookInfo = 
+ record {
+   bookId: BookId;
+   bookIds: vec BookId;
+   bookTitle: text;
+   expectedReturnDate: Timestamp;
+   issueDate: Timestamp;
+   requestId: RequestId;
+   returnDate: opt Timestamp;
+   returned: bool;
+   status: text;
+   studentName: text;
+   userId: UserId;
+ };
+type EmailSendResult = 
+ record {
+   error: opt text;
+   messageId: opt text;
+   sentAt: Timestamp;
+   success: bool;
+ };
+type DeliveryStatus = 
+ variant {
+   Demo;
+   Failed;
+   Pending;
+   Sent;
+ };
+type CsvImportResult = 
+ record {
+   errors: vec text;
+   processed: nat;
+   skipped: nat;
+ };
+type CompleteApprovalResult = 
+ record {
+   challan: Challan;
+   collectionOrder: CollectionOrder;
+   request: BookRequest;
+ };
+type CollectionOrderId = text;
+type CollectionOrder = 
+ record {
+   adminName: text;
+   approvedBooks: vec BookDecision;
+   arrivedBooks: vec BookDecision;
+   bookDecisions: vec BookDecision;
+   challanId: opt ChallanId;
+   collectionDate: text;
+   collectionLocation: text;
+   collectionTime: text;
+   generatedAt: Timestamp;
+   issuedBooks: vec BookDecision;
+   orderId: text;
+   orderNumber: text;
+   orderedBooks: vec BookDecision;
+   readyForCollectionBooks: vec BookDecision;
+   rejectedBooks: vec BookDecision;
+   requestId: RequestId;
+   reservedBooks: vec BookDecision;
+   returnedBooks: vec BookDecision;
+   specialRequests: vec SpecialRequest;
+   status: variant {
+             Cancelled;
+             Collected;
+             Completed;
+             Pending;
+           };
+   studentCourse: text;
+   studentEmail: text;
+   studentId: UserId;
+   studentName: text;
+   studentPhone: text;
+   studentYear: text;
+ };
+type CollectionEntry = 
+ record {
+   approvalDate: Timestamp;
+   bookId: BookId;
+   bookTitle: text;
+   collected: bool;
+   collectionDeadline: Timestamp;
+   entryId: text;
+   requestId: RequestId;
+   studentId: UserId;
+   studentName: text;
+ };
+type ChallanPdfData = 
+ record {
+   adminSignaturePlaceholder: text;
+   challan: Challan;
+   collectionDate: text;
+   collectionLocation: text;
+   collectionOrderNumber: text;
+   collectionTime: text;
+   qrCodeUrl: text;
+   studentSignaturePlaceholder: text;
+ };
+type ChallanId = text;
+type ChallanBookEntry = 
+ record {
+   author: text;
+   bookId: BookId;
+   bookNumber: text;
+   currentHolder: opt text;
+   currentHolderStudentId: opt text;
+   edition: text;
+   expectedAvailabilityDate: opt Timestamp;
+   expectedReturnDate: opt Timestamp;
+   publisher: text;
+   queuePosition: opt nat;
+   reason: opt text;
+   status: BookDecisionStatus;
+   subject: text;
+   title: text;
+ };
+type Challan = 
+ record {
+   adminName: text;
+   approvedBooks: vec ChallanBookEntry;
+   arrivedBooks: vec ChallanBookEntry;
+   availabilityDates: vec BookAvailabilityDate;
+   bookDecisions: vec BookDecision;
+   challanId: ChallanId;
+   challanNumber: text;
+   collectionDate: text;
+   collectionOrderNumber: text;
+   collectionTime: text;
+   createdAt: Timestamp;
+   expectedDates: vec BookAvailabilityDate;
+   generatedAt: Timestamp;
+   issuedBookIds: vec BookId;
+   issuedBooks: vec ChallanBookEntry;
+   manualBooks: vec ChallanBookEntry;
+   orderedBooks: vec ChallanBookEntry;
+   pdfUrl: opt text;
+   procurementRequests: vec ProcurementRequest;
+   qrCodeData: opt text;
+   qrCodeUrl: text;
+   readyForCollectionBooks: vec ChallanBookEntry;
+   rejectedBooks: vec ChallanBookEntry;
+   requestNumber: RequestId;
+   reservations: vec Reservation;
+   reservedBooks: vec ChallanBookEntry;
+   returnedBooks: vec ChallanBookEntry;
+   signatureAdmin: opt text;
+   signatureStudent: opt text;
+   specialRequests: vec SpecialRequest;
+   status: text;
+   studentCourse: text;
+   studentEmail: text;
+   studentId: UserId;
+   studentName: text;
+   studentPhone: text;
+   studentYear: text;
+   totalAmount: nat;
+   trackedBookIds: vec BookId;
+   trackingEvents: vec text;
+ };
+type BookRequest = 
+ record {
+   adminId: opt text;
+   adminName: opt text;
+   bookApprovals: vec record {
+                        BookId;
+                        text;
+                      };
+   bookDecisions: vec BookDecision;
+   challanData: text;
+   challanId: opt ChallanId;
+   collectionDate: text;
+   collectionLocation: text;
+   collectionOrderId: opt text;
+   collectionTime: text;
+   createdAt: Timestamp;
+   issueDate: opt Timestamp;
+   requestId: RequestId;
+   requestNotes: opt text;
+   requestNumber: text;
+   requestedBooks: vec RequestedBookPublic;
+   returnDate: opt Timestamp;
+   returned: bool;
+   selectedBookIds: vec BookId;
+   specialRequests: vec SpecialRequest;
+   status: text;
+   studentAadhaar: text;
+   studentCourse: text;
+   studentEmail: text;
+   studentId: text;
+   studentName: text;
+   studentPhone: text;
+   studentYear: text;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type BookInput = 
+ record {
+   author: text;
+   category: text;
+   edition: text;
+   publisher: text;
+   quantity: nat;
+   title: text;
+ };
+type BookId = text;
+type BookDetailView = 
+ record {
+   author: text;
+   availabilityStatus: text;
+   bookId: BookId;
+   bookNumber: text;
+   currentHolder: opt text;
+   decision: opt BookDecision;
+   edition: text;
+   expectedReturnDate: opt Timestamp;
+   inventoryId: text;
+   publisher: text;
+   queueLength: nat;
+   subject: text;
+   title: text;
+ };
+type BookDecisionStatus = 
+ variant {
+   Approved;
+   Arrived;
+   Issued;
+   Ordered;
+   Pending;
+   Purchased;
+   ReadyForCollection;
+   Rejected;
+   Reserved;
+   Returned;
+   SpecialOrder;
+ };
+type BookDecision = 
+ record {
+   author: text;
+   bookId: BookId;
+   bookName: text;
+   bookNumber: text;
+   currentHolder: opt text;
+   currentHolderStudentId: opt text;
+   decision: BookDecisionStatus;
+   edition: text;
+   expectedReturnDate: opt Timestamp;
+   inventoryId: text;
+   procurementCreated: bool;
+   procurementId: opt ProcurementId;
+   publisher: text;
+   queuePosition: opt nat;
+   reason: opt text;
+   subject: text;
+ };
+type BookCsvRow = 
+ record {
+   author: text;
+   availableCopies: nat;
+   category: text;
+   edition: text;
+   publisher: text;
+   title: text;
+   totalCopies: nat;
+ };
+type BookAvailabilityDate = 
+ record {
+   bookId: BookId;
+   bookTitle: text;
+   expectedDate: Timestamp;
+ };
+type Book = 
+ record {
+   author: text;
+   availableCount: nat;
+   availableQuantity: nat;
+   bookId: BookId;
+   category: text;
+   createdAt: Timestamp;
+   currentHolders: vec UserId;
+   edition: text;
+   isAvailable: bool;
+   isDeleted: bool;
+   publisher: text;
+   quantity: nat;
+   title: text;
+   totalQuantity: nat;
+   waitingQueue: vec UserId;
+ };
+type AuthResult = 
+ record {
+   token: text;
+   user: UserPublic;
+   userId: text;
+ };
+type AuditEntry = 
+ record {
+   action: AuditAction;
+   actorId: text;
+   actorName: opt text;
+   actorType: ActorType;
+   adminName: opt text;
+   bookDecisions: vec AuditBookDecision;
+   details: opt text;
+   id: text;
+   ipAddress: opt text;
+   requestNumber: opt text;
+   resourceId: text;
+   resourceType: opt text;
+   studentName: opt text;
+   timestamp: Timestamp;
+   userAgent: opt text;
+ };
+type AuditBookDecision = 
+ record {
+   author: text;
+   bookName: text;
+   bookNumber: text;
+   reason: opt text;
+   status: BookDecisionStatus;
+ };
+type AuditAction = 
+ variant {
+   AdminChange;
+   BookApproval;
+   BookCollected;
+   BookIssue;
+   BookRejection;
+   BookRequest;
+   BookReserved;
+   BookReturn;
+   ChallanGenerated;
+   CollectionDateAssigned;
+   CollectionOrderGenerated;
+   NotificationSent;
+   ProfileUpdate;
+   RequestFinalized;
+   RequestOpened;
+   ReservationCreation;
+   StudentRegistration;
+ };
+type AnalyticsData = 
+ record {
+   activeStudents: nat;
+   approvedRequests: nat;
+   booksAvailable: nat;
+   booksByCategory: vec record {
+                          text;
+                          nat;
+                        };
+   booksIssued: nat;
+   booksOverdue: nat;
+   dueReturns: nat;
+   lowStockBooks: nat;
+   pendingRequests: nat;
+   rejectedRequests: nat;
+   requestsOverTime: vec record {
+                           text;
+                           nat;
+                         };
+   reservedBooks: nat;
+   returnedRequests: nat;
+   totalBooks: nat;
+   totalProcurements: nat;
+   totalReservations: nat;
+   totalStudents: nat;
+   waitingListCount: nat;
+ };
+type AdminLoginResult = 
+ variant {
+   err: text;
+   ok: record {
+         expiresAt: Timestamp;
+         token: text;
+       };
+ };
+type ActorType = 
+ variant {
+   Admin;
+   Student;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addBook: (adminToken: text, title: text, author: text, edition: text,
+   publisher: text, category: text, quantity: nat) -> (Result_5);
+  adminLogin: (username: text, password: text) -> (AdminLoginResult);
+  adminUpdateStudentProfile: (adminToken: text, studentId: UserId, update:
+   StudentProfileUpdate) -> (Result_2);
+  approveBook: (adminToken: text, requestId: RequestId, bookId: BookId) ->
+   (Result_14);
+  approveBookAndUpdateChallan: (adminToken: text, requestId: RequestId,
+   bookId: BookId, action:
+   variant {
+     Accept;
+     AcceptReservation;
+     Reject;
+     RejectReservation;
+   }, expectedDate: opt text, adminName: text) ->
+   (variant {
+      err: text;
+      ok: record {
+            challan: Challan;
+            request: BookRequest;
+          };
+    });
+  approveSpecialBook: (adminToken: text, requestId: RequestId, bookIndex:
+   nat) -> (Result_13);
+  approveSpecialBookRequest: (adminToken: text, requestId: RequestId,
+   bookTitle: text) -> (Result_27);
+  assignCallerUserRole: (user: principal, role: UserRole__1) -> ();
+  cancelReservation: (token: text, reservationId: ReservationId) ->
+   (Result_4);
+  checkBookAvailability: (bookId: BookId) -> (Result_29) query;
+  completeApproval: (adminToken: text, requestId: RequestId, collectionDate:
+   text, collectionTime: text, collectionLocation: text, adminName: text) ->
+   (Result_26);
+  completeProfileAndPay: (token: text, firstName: text, middleName: text,
+   grandFatherName: text, surname: text, course: text, academicYear: 
+   text, college: text, profileImageUrl: text, birthDate: text,
+   parentContact: text, nativePlace: text, educationLevel: text,
+   educationSpecialization: text, occupation: text, occupationOther: 
+   text, officialSurname: text, courseName: text, currentLocation: text) ->
+   (Result_1);
+  configureNotificationProviders: (adminToken: text, config:
+   ProviderConfig) -> (Result_4);
+  createAdminNotification: (adminToken: text, targetUserId: text, title:
+   text, message: text, actionUrl: opt text) -> (Result_9);
+  createBookRequest: (jwtToken: text, selectedBookIds: vec BookId,
+   requestedBooks: vec RequestedBookPublic) -> (Result_3);
+  createBookReservation: (token: text, bookId: BookId,
+   expectedAvailabilityDate: opt Timestamp) -> (Result_28);
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  createProcurementRequest: (token: text, bookTitle: text, bookId:
+   opt BookId, author: opt text, edition: opt text, publisher: opt text,
+   urgency: ProcurementUrgency) -> (Result_27);
+  createReservation: (token: text, bookId: BookId, expectedAvailabilityDate:
+   opt Timestamp) -> (Result_28);
+  createStudentNotification: (adminToken: text, studentId: UserId, eventType:
+   NotificationEventType, title: text, message: text, actionUrl: opt text) ->
+   (Result_9);
+  createUrgentProcurementRequest: (token: text, bookTitle: text, bookId:
+   opt BookId, author: opt text, edition: opt text, publisher: opt text) ->
+   (Result_27);
+  deleteBook: (adminToken: text, bookId: BookId) -> (Result_4);
+  finalizeRequest: (adminToken: text, requestId: RequestId, collectionDate:
+   text, collectionTime: text, collectionLocation: text) -> (Result_26);
+  generateChallanForRequest: (adminToken: text, requestId: RequestId,
+   adminName: text) -> (variant {
+                          err: text;
+                          ok: Challan;
+                        });
+  getAdminNotifications: (adminToken: text) -> (vec Notification) query;
+  getAdminPendingCount: (adminToken: text) -> (nat) query;
+  getAdminReturnAlerts: (adminToken: text) ->
+   (vec
+     record {
+       bookId: BookId;
+       bookTitle: text;
+       daysUntilReturn: int;
+       nextReservedStudent: opt record {
+                                  studentId: UserId;
+                                  studentName: text;
+                                };
+       requestId: RequestId;
+       returnDate: opt Timestamp;
+       studentId: UserId;
+       studentName: text;
+       urgency: text;
+     }) query;
+  getAllBooks: (adminToken: text) -> (vec Book) query;
+  getAllChallans: (adminToken: text) -> (vec Challan) query;
+  getAllCollectionOrders: (adminToken: text) -> (vec CollectionOrder) query;
+  getAllProcurements: (adminToken: text) -> (vec ProcurementRequest) query;
+  getAllRequests: (adminToken: text) -> (vec BookRequest) query;
+  getAllUsers: (adminToken: text) -> (vec UserPublic) query;
+  getAnalyticsData: (adminToken: text) -> (AnalyticsData) query;
+  getAuditLog: (adminToken: text, actorIdFilter: opt text, actionFilter:
+   opt AuditAction, startTime: opt Timestamp, endTime: opt Timestamp) ->
+   (Result_25) query;
+  getAuditLogs: (adminToken: text, filterStudentId: opt text, filterAction:
+   opt AuditAction, fromTimestamp: opt Timestamp, toTimestamp: opt Timestamp,
+   limit: nat) -> (vec AuditEntry) query;
+  getAvailableDropOptions: () ->
+   (record {
+      surnames: vec text;
+      villages: vec text;
+    }) query;
+  getBookById: (bookId: BookId) -> (Result_5) query;
+  getBookLifecycleFlow: (adminToken: text) ->
+   (vec
+     record {
+       bookId: BookId;
+       bookTitle: text;
+       currentHolder:
+        opt
+         record {
+           issueDate: Timestamp;
+           name: text;
+           returnDate: opt Timestamp;
+           userId: UserId;
+         };
+       nextReservedStudent:
+        opt record {
+              name: text;
+              reservationDate: Timestamp;
+              userId: UserId;
+            };
+     }) query;
+  getBookRecommendations: (bookId: BookId) -> (vec Book) query;
+  getBooksReturningByDate: (adminToken: text, days: nat) ->
+   (vec
+     record {
+       bookId: BookId;
+       bookTitle: text;
+       daysUntilReturn: int;
+       nextReservedStudent: opt record {
+                                  studentId: UserId;
+                                  studentName: text;
+                                };
+       requestId: RequestId;
+       returnDate: Timestamp;
+       studentId: UserId;
+       studentName: text;
+     }) query;
+  getCallerUserRole: () -> (UserRole__1) query;
+  getChallan: (token: text, challanId: ChallanId) -> (Result_24) query;
+  getChallanById: (token: text, challanId: ChallanId) -> (opt Challan) query;
+  getChallanPdfData: (token: text, challanId: ChallanId) -> (Result_23) query;
+  getCollectionOrder: (token: text, requestId: RequestId) ->
+   (Result_22) query;
+  getCollectionOrderByNumber: (token: text, orderNumber: text) ->
+   (Result_22) query;
+  getCollectionOrdersByAdmin: (adminToken: text) ->
+   (vec CollectionOrder) query;
+  getCollectionOrdersByStudent: (jwtToken: text, studentId: UserId) ->
+   (vec CollectionOrder) query;
+  getCollectionQueue: (adminToken: text) -> (vec CollectionEntry) query;
+  getCompletedForms: (adminToken: text) -> (vec BookRequest) query;
+  getInventoryLifecycle: (adminToken: text) ->
+   (vec
+     record {
+       author: text;
+       availableCount: nat;
+       bookId: BookId;
+       bookTitle: text;
+       currentHolders:
+        vec
+         record {
+           expectedReturnDate: Timestamp;
+           issueDate: Timestamp;
+           studentId: UserId;
+           studentName: text;
+         };
+       edition: text;
+       procurementRequests: vec ProcurementRequest;
+       publisher: text;
+       totalQuantity: nat;
+       waitingQueue:
+        vec
+         record {
+           reservationDate: Timestamp;
+           studentId: UserId;
+           studentName: text;
+         };
+     }) query;
+  getManualBooksToPurchase: (adminToken: text) -> (vec BookRequest) query;
+  getMyChallans: (jwtToken: text) -> (vec Challan) query;
+  getMyChallansList: (token: text) -> (vec Challan) query;
+  getMyIssuedBooks: (jwtToken: text) -> (vec BookRequest) query;
+  getMyNotifications: (token: text) -> (vec Notification) query;
+  getMyProcurements: (token: text) -> (vec ProcurementRequest) query;
+  getMyRequestOutcome: (jwtToken: text, requestId: RequestId) ->
+   (Result_21) query;
+  getMyRequests: (jwtToken: text) -> (vec BookRequest) query;
+  getMyReservations: (token: text) -> (vec Reservation) query;
+  getNotificationConfig: (adminToken: text) -> (Result_20) query;
+  getNotificationDeliveryStatus: (token: text, notifId: NotificationId) ->
+   (Result_19) query;
+  getPaymentStatus: (jwtToken: text) -> (Result_15) query;
+  getPendingRequests: (adminToken: text) ->
+   (vec
+     record {
+       course: text;
+       phoneNumber: text;
+       requestDate: Timestamp;
+       requestId: RequestId;
+       status: text;
+       studentId: text;
+       studentName: text;
+       totalBooksCount: nat;
+     }) query;
+  getPendingRequestsFull: (adminToken: text) -> (vec BookRequest) query;
+  getQrCodeData: (studentId: text, requestId: RequestId) -> (text) query;
+  getRequestById: (token: text, requestId: RequestId) -> (Result_3) query;
+  getRequestDetails: (adminToken: text, requestId: RequestId) -> (Result_18);
+  getReservationsForBook: (bookId: BookId) -> (vec Reservation) query;
+  getReturnTimeline: (adminToken: text) -> (vec ReturnTimelineEntry) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  getStudentByToken: (token: text) -> (opt UserPublic) query;
+  getStudentChallans: (adminToken: text, studentId: UserId) ->
+   (vec Challan) query;
+  getStudentProfile: (userId: UserId) -> (opt UserPublic) query;
+  getStudentQrUrl: (userId: UserId) -> (text) query;
+  getTransferHistory: (adminToken: text) -> (vec Transfer) query;
+  getTransfersForBook: (bookId: BookId) -> (vec Transfer) query;
+  getUnreadCount: (token: text) -> (nat) query;
+  importBooksFromCsv: (adminToken: text, rows: vec BookCsvRow) -> (Result_17);
+  initiateYearPromotion: (adminToken: text, academicYear: text) -> (nat);
+  isAadhaarAvailable: (aadhaarNumber: text) -> (bool) query;
+  isCallerAdmin: () -> (bool) query;
+  isEmailAvailable: (email: text) -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  markAllNotificationsRead: (token: text) -> (Result_4);
+  markBookCollected: (adminToken: text, requestId: RequestId, bookId:
+   BookId) -> (Result_4);
+  markBookReturned: (adminToken: text, requestId: RequestId) -> (Result_3);
+  markNotificationRead: (token: text, notifId: NotificationId) -> (Result_4);
+  processYearPromotion: (studentToken: text, choice: YearPromotionChoice) ->
+   (Result_16);
+  recordPayment: (jwtToken: text, stripePaymentId: text, amount: nat) ->
+   (Result_15);
+  rejectBook: (adminToken: text, requestId: RequestId, bookId: BookId,
+   reason: opt text) -> (Result_14);
+  rejectSpecialBook: (adminToken: text, requestId: RequestId, bookIndex: 
+   nat, reason: opt text) -> (Result_13);
+  rejectSpecialBookRequest: (adminToken: text, requestId: RequestId,
+   bookTitle: text, reason: opt text) -> (Result_4);
+  reserveBook: (adminToken: text, requestId: RequestId, bookId: BookId,
+   expectedAvailabilityDate: opt Timestamp) -> (Result_12);
+  searchBooks: (searchTerm: text, course: text) -> (vec Book) query;
+  searchInventory: (searchQuery: text, category: opt text,
+   availabilityFilter: opt text) -> (vec Book) query;
+  searchRequests: (adminToken: text, searchQuery: text, statusFilter:
+   opt text, course: opt text) -> (vec BookRequest) query;
+  searchStudents: (adminToken: text, searchQuery: text, course: opt text,
+   membershipStatus: opt text) -> (vec UserPublic) query;
+  seedBooks: (adminToken: text, booksInput: vec BookInput) -> (Result_11);
+  sendChallanEmail: (adminToken: text, challanId: ChallanId) ->
+   (variant {
+      err: text;
+      ok: EmailSendResult;
+    });
+  sendEmailNotification: (adminToken: text, toEmail: text, subject: text,
+   body: text, attachmentUrl: opt text) -> (Result_10);
+  sendLifecycleEmail: (studentId: UserId, eventType: NotificationEventType,
+   bookTitle: opt text, extraInfo: opt text, challanUrl: opt text) ->
+   (Result_10);
+  sendMultiChannelNotification: (adminToken: text, studentId: UserId,
+   eventType: text, bookTitle: opt text, extraInfo: opt text, channels:
+   vec NotificationChannel) -> (Result_9);
+  sendOtp: (aadhaarNumber: text, phone: text) -> (Result_7);
+  sendOtpWithEmail: (email: text, aadhaarNumber: text, phone: text) ->
+   (Result_7);
+  setAdminCredentials: (adminToken: text, username: text, passwordHash:
+   text) -> (Result_4);
+  setReturnDate: (adminToken: text, requestId: RequestId, returnDate:
+   Timestamp) -> (Result_4);
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  studentLogout: (token: text) -> ();
+  studentSignupAndPay: (aadhaarNumber: text, otp: text, name: text, phone:
+   text, course: text, college: text, profileImageUrl: text) -> (Result_1);
+  transferBook: (adminToken: text, fromStudentId: UserId, toStudentId:
+   UserId, bookId: BookId, adminNotes: opt text) -> (Result_6);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  triggerReturnReminders: (adminToken: text) -> (nat);
+  updateBook: (adminToken: text, bookId: BookId, title: text, author: 
+   text, edition: text, publisher: text, category: text, quantity: nat,
+   availableCount: nat) -> (Result_5);
+  updateBookApproval: (adminToken: text, requestId: RequestId, bookId:
+   BookId, action:
+   variant {
+     Accept;
+     AcceptReservation;
+     Reject;
+     RejectReservation;
+   }, expectedDate: opt text) -> (Result_3);
+  updateIssuedBookStatus: (adminToken: text, requestId: RequestId, returned:
+   bool) -> (Result_4);
+  updateManualBookStatus: (adminToken: text, requestId: RequestId, bookTitle:
+   text, newStatus: BookDecisionStatus) -> (Result_4);
+  updateProcurementStatus: (adminToken: text, procurementId: ProcurementId,
+   status: ProcurementStatus) -> (Result_4);
+  updateRequestStatus: (adminToken: text, requestId: RequestId, status:
+   text) -> (Result_3);
+  updateStudent: (adminToken: text, userId: UserId, firstName: text,
+   middleName: text, grandFatherName: text, surname: text, phone: text,
+   aadhaar: text, course: text, academicYear: text, membershipStatusText:
+   text, issueStatusText: text) -> (Result_2);
+  updateStudentProfile: (token: text, update: StudentProfileUpdate) ->
+   (Result_2);
+  verifyOtpAndLogin: (aadhaarNumber: text, otp: text, name: text, phone:
+   text, course: text, college: text) -> (Result_1);
+  verifyOtpWithEmail: (email: text, aadhaarNumber: text, otp: text, phone:
+   text) -> (Result_1);
+  verifyStudentToken: (token: text) -> (opt UserPublic) query;
+  waitingListAutoAssign: (adminToken: text, bookId: BookId,
+   returnedFromRequestId: RequestId) -> (Result);
+}
